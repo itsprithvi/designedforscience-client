@@ -1,0 +1,30 @@
+{
+	"name": "designedforscience",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@10.34.3",
+	"scripts": {
+		"dev": "pnpm --filter web dev",
+		"build": "pnpm --filter web build",
+		"preview": "pnpm --filter web preview",
+		"check": "pnpm -r --if-present check",
+		"test": "pnpm -r --if-present test",
+		"lint": "prettier --check . && NODE_OPTIONS=--max-old-space-size=8192 eslint .",
+		"format": "prettier --write .",
+		"lint:fix": "prettier --write . && eslint . --fix",
+		"check:curriculum": "node scripts/check-curriculum.mjs",
+		"i18n": "node scripts/i18n.mjs"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.15.0",
+		"eslint-config-prettier": "^10.1.8",
+		"eslint-plugin-svelte": "^3.24.1",
+		"globals": "^17.14.0",
+		"prettier": "^3.10.1",
+		"prettier-plugin-svelte": "^4.1.1",
+		"svelte": "^5.57.3",
+		"typescript": "^6.0.3",
+		"typescript-eslint": "^8.72.2"
+	}
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="text-scale" content="scale" />
+		<script>
+			// Each course has its own colours (tokens.css): /math, /physics, /chemistry,
+			// /botany, /zoology. Keep the list in step with SITES (src/lib/courses.ts).
+			{
+				const s = location.pathname.split('/')[1];
+				if (['math', 'physics', 'chemistry', 'botany', 'zoology'].includes(s))
+					document.documentElement.dataset.site = s;
+			}
+			// Apply the saved/system theme before first paint (no flash).
+			// Also the Settings choices: colour theme and reduced motion
+			// (src/lib/state/theme.svelte.ts).
+			try {
+				const root = document.documentElement;
+				const t = localStorage.getItem('dfm:theme');
+				const dark =
+					t === 'dark' || t === 'light'
+						? t === 'dark'
+						: matchMedia('(prefers-color-scheme: dark)').matches;
+				root.dataset.theme = dark ? 'dark' : 'light';
+				const p = localStorage.getItem('dfm:palette');
+				if (p) root.dataset.palette = p;
+				if (localStorage.getItem('dfm:motion') === 'reduce') root.dataset.motion = 'reduce';
+			} catch {}
+			// Pages are built in English. If the learner chose another language
+			// (src/lib/i18n/locale.svelte.ts), or opened a later step (?step=),
+			// hide the page until the app has switched, so nothing flashes.
+			try {
+				const l = localStorage.getItem('dfm:locale');
+				const root = document.documentElement;
+				if ((l && l !== 'en') || /[?&]step=/.test(location.search)) {
+					root.dataset.pending = '';
+					setTimeout(() => root.removeAttribute('data-pending'), 4000);
+				}
+				if (l) {
+					root.lang = l;
+					root.dir = l === 'ar' || l === 'ur' ? 'rtl' : 'ltr';
+				}
+			} catch {}
+		</script>
+		<style>
+			html[data-pending] body {
+				visibility: hidden;
+			}
+		</style>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

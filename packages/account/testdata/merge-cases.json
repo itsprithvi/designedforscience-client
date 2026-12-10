@@ -1,0 +1,137 @@
+{
+	"_about": "Progress merge rules, shared with designedforscience-server/testdata/merge-cases.json (keep identical). Each case: local row, remote row, expected merge. null means the side has no row.",
+	"cases": [
+		{
+			"name": "only local",
+			"a": {
+				"version": 1,
+				"seen": [1, 2],
+				"last": 2,
+				"completedAt": null,
+				"updatedAt": "2026-01-01T10:00:00Z"
+			},
+			"b": null,
+			"want": {
+				"version": 1,
+				"seen": [1, 2],
+				"last": 2,
+				"completedAt": null,
+				"updatedAt": "2026-01-01T10:00:00Z"
+			}
+		},
+		{
+			"name": "only remote",
+			"a": null,
+			"b": {
+				"version": 2,
+				"seen": [3],
+				"last": 3,
+				"completedAt": null,
+				"updatedAt": "2026-01-02T10:00:00Z"
+			},
+			"want": {
+				"version": 2,
+				"seen": [3],
+				"last": 3,
+				"completedAt": null,
+				"updatedAt": "2026-01-02T10:00:00Z"
+			}
+		},
+		{
+			"name": "same version: seen combined, last from newer, earliest completion",
+			"a": {
+				"version": 1,
+				"seen": [1, 2, 5],
+				"last": 5,
+				"completedAt": "2026-01-03T09:00:00Z",
+				"updatedAt": "2026-01-03T09:00:00Z"
+			},
+			"b": {
+				"version": 1,
+				"seen": [3, 2, 1],
+				"last": 3,
+				"completedAt": "2026-01-02T08:00:00Z",
+				"updatedAt": "2026-01-04T08:00:00Z"
+			},
+			"want": {
+				"version": 1,
+				"seen": [1, 2, 3, 5],
+				"last": 3,
+				"completedAt": "2026-01-02T08:00:00Z",
+				"updatedAt": "2026-01-04T08:00:00Z"
+			}
+		},
+		{
+			"name": "same version: one side completed",
+			"a": {
+				"version": 1,
+				"seen": [1, 2, 3, 4],
+				"last": 4,
+				"completedAt": "2026-01-05T12:00:00Z",
+				"updatedAt": "2026-01-05T12:00:00Z"
+			},
+			"b": {
+				"version": 1,
+				"seen": [1],
+				"last": 1,
+				"completedAt": null,
+				"updatedAt": "2026-01-01T12:00:00Z"
+			},
+			"want": {
+				"version": 1,
+				"seen": [1, 2, 3, 4],
+				"last": 4,
+				"completedAt": "2026-01-05T12:00:00Z",
+				"updatedAt": "2026-01-05T12:00:00Z"
+			}
+		},
+		{
+			"name": "different versions: newer lesson version wins outright",
+			"a": {
+				"version": 1,
+				"seen": [1, 2, 3, 4, 5, 6],
+				"last": 6,
+				"completedAt": "2026-01-01T00:00:00Z",
+				"updatedAt": "2026-02-01T00:00:00Z"
+			},
+			"b": {
+				"version": 2,
+				"seen": [1],
+				"last": 1,
+				"completedAt": null,
+				"updatedAt": "2026-01-15T00:00:00Z"
+			},
+			"want": {
+				"version": 2,
+				"seen": [1],
+				"last": 1,
+				"completedAt": null,
+				"updatedAt": "2026-01-15T00:00:00Z"
+			}
+		},
+		{
+			"name": "equal timestamps: local side's last is kept",
+			"a": {
+				"version": 1,
+				"seen": [2],
+				"last": 2,
+				"completedAt": null,
+				"updatedAt": "2026-01-01T00:00:00Z"
+			},
+			"b": {
+				"version": 1,
+				"seen": [4],
+				"last": 4,
+				"completedAt": null,
+				"updatedAt": "2026-01-01T00:00:00Z"
+			},
+			"want": {
+				"version": 1,
+				"seen": [2, 4],
+				"last": 2,
+				"completedAt": null,
+				"updatedAt": "2026-01-01T00:00:00Z"
+			}
+		}
+	]
+}

@@ -1,0 +1,250 @@
+@import './tokens.css';
+@import 'katex/dist/katex.min.css';
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-ui);
+	font-size: 15px;
+	line-height: 1.6;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: inherit;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--brand);
+	outline-offset: 2px;
+}
+
+/* Buttons: white with a hairline edge; primary ones wear the course's
+   gradient with a soft glow; warm ones the orange-pink gradient. */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 9px 16px;
+	color: var(--ink);
+	border: 1px solid var(--edge);
+	border-radius: var(--radius-sm);
+	background: var(--sheet);
+	box-shadow: var(--card-shadow);
+	cursor: pointer;
+	text-decoration: none;
+	font-weight: 600;
+	transition:
+		transform 0.15s ease,
+		box-shadow 0.15s ease,
+		filter 0.15s ease;
+}
+.btn:hover {
+	transform: translateY(-1px);
+	box-shadow: var(--pop-shadow);
+}
+.btn:active {
+	transform: translateY(0);
+	box-shadow: var(--card-shadow);
+}
+.btn[disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+	transform: none;
+}
+.btn--primary,
+.btn--warm {
+	color: var(--on-grad);
+	border-color: transparent;
+	background: var(--grad);
+	box-shadow: 0 10px 24px -10px var(--glow);
+}
+.btn--warm {
+	background: var(--grad-warm);
+	box-shadow: 0 10px 24px -10px var(--glow-warm);
+}
+.btn--primary:hover,
+.btn--warm:hover {
+	filter: brightness(1.06);
+	box-shadow: 0 14px 30px -10px var(--glow);
+}
+.btn--warm:hover {
+	box-shadow: 0 14px 30px -10px var(--glow-warm);
+}
+.btn--lg {
+	padding: 14px 24px;
+	font-size: 16px;
+	font-weight: 700;
+	border-radius: 14px;
+}
+/* Words that wear the course's gradient (hero headline). */
+.grad-text {
+	background: var(--grad);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+/* Scene engine output. Pictures keep the mono font their labels were laid
+   out for (the interface around them is sans). */
+.dfm-stage {
+	font-family: var(--font-mono);
+	width: 100%;
+	height: 100%;
+	display: block;
+	overflow: visible;
+}
+.dfm-label {
+	/* Size, weight and colour come from SVG attributes set by each renderer. */
+	font-family: inherit;
+}
+.dfm-text {
+	font-family: inherit;
+	font-weight: 700;
+}
+
+/* A thin background-coloured outline keeps graph labels readable where they
+   touch grid lines, curves or tick numbers. */
+.dfm-halo {
+	paint-order: stroke;
+	stroke: var(--paper-2);
+	stroke-width: 4px;
+	stroke-linejoin: round;
+}
+.dfm-fo.dfm-halo {
+	stroke: none;
+	text-shadow:
+		0 0 2px var(--paper-2),
+		0 0 2px var(--paper-2),
+		0 0 3px var(--paper-2);
+}
+
+/* Labels inside the SVG stage that may contain KaTeX (via <foreignObject>). */
+.dfm-fo {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+	color: var(--ink);
+	line-height: 1.2;
+	white-space: nowrap;
+}
+.dfm-fo--middle {
+	justify-content: center;
+	text-align: center;
+}
+.dfm-fo--start {
+	justify-content: flex-start;
+}
+.dfm-fo--end {
+	justify-content: flex-end;
+	text-align: end;
+}
+.katex {
+	font-size: 1.12em;
+}
+
+/* Lesson body HTML */
+.takeaways {
+	padding-inline-start: 18px;
+	margin: 0;
+}
+.takeaways li {
+	margin-block: 6px;
+}
+
+/* Math always reads left to right, even in RTL locales. */
+.math-ltr {
+	direction: ltr;
+	unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+		animation: none !important;
+	}
+}
+
+/* Small topbar controls (select, icon button). */
+.control {
+	height: 38px;
+	padding-inline: 12px;
+	border: 1px solid var(--edge);
+	border-radius: 12px;
+	background: var(--sheet);
+	box-shadow: var(--card-shadow);
+	color: var(--ink);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+	transition: border-color 0.15s ease;
+}
+.control:hover {
+	border-color: var(--line-strong);
+}
+/* Dropdowns draw their own arrow: the browser's sits against the edge and
+   differs between browsers. Room is kept for it on the closing side, which
+   flips for right-to-left languages. */
+select.control {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-inline: 10px 30px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23878787' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 11px center;
+	background-size: 11px 8px;
+	text-overflow: ellipsis;
+}
+[dir='rtl'] select.control {
+	background-position: left 11px center;
+}
+select.control::-ms-expand {
+	display: none;
+}
+.control--icon {
+	width: 38px;
+	padding: 0;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Direction arrows on buttons (Back ←, Next →) point the reading way: mirrored in RTL. */
+.arrow {
+	display: inline-block;
+}
+[dir='rtl'] .arrow {
+	transform: scaleX(-1);
+}
+
+/* Settings → Reduce motion: no animations or transitions anywhere (the
+   lesson pictures also draw at once: SceneStage passes reducedMotion). */
+[data-motion='reduce'] *,
+[data-motion='reduce'] *::before,
+[data-motion='reduce'] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+	scroll-behavior: auto !important;
+}

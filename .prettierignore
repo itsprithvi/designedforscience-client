@@ -1,0 +1,10 @@
+pnpm-lock.yaml
+node_modules
+**/.svelte-kit
+**/build
+**/static
+**/test-results
+apps/web/project.inlang/cache
+packages/courses/*/src/i18n
+packages/courses/*/src/manifest.ts
+**/build-private

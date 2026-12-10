@@ -1,0 +1,21 @@
+{
+	"name": "@dfs/kit-math-2d",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	},
+	"scripts": {
+		"check": "tsc -p .",
+		"test": "vitest --run"
+	},
+	"dependencies": {
+		"@dfs/engine": "workspace:*",
+		"katex": "0.19.1"
+	},
+	"devDependencies": {
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.0"
+	}
+}

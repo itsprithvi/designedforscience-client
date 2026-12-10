@@ -1,0 +1,29 @@
+{
+	"name": "@dfs/content",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./full": "./src/full.ts",
+		"./schema": "./src/schema/index.ts",
+		"./live": "./src/live.ts",
+		"./testing": "./src/testing.ts"
+	},
+	"scripts": {
+		"check": "tsc -p ."
+	},
+	"dependencies": {
+		"@dfs/engine": "workspace:*",
+		"@dfs/kit-bio-2d": "workspace:*",
+		"@dfs/kit-chem-2d": "workspace:*",
+		"@dfs/kit-iso-3d": "workspace:*",
+		"@dfs/kit-math-2d": "workspace:*",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.2",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.0"
+	}
+}

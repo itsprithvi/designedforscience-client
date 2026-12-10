@@ -1,0 +1,822 @@
+/*
+ * Design tokens. One site, four looks, switched by <html data-site>:
+ * - no data-site (home, membership, contact, policies): "Iris", violet-grey
+ *   with an indigo brand colour;
+ * - math: "Slate", cool blue-grey with a blue brand colour (the base below);
+ * - physics: "Sand", warm cream with an amber brand colour;
+ * - chemistry: "Mint", soft green-grey with a green brand colour.
+ * Only the paper, ink, line and brand shades change between them; UI accents
+ * use --brand / --brand-soft / --brand-2. app.html sets data-site before the
+ * first paint; routes/[site=site]/+layout.svelte keeps it in step.
+ * Light is the default; dark overrides everything under [data-theme='dark'].
+ */
+:root {
+	color-scheme: light;
+
+	--paper: #eef1f5;
+	--paper-2: #f4f6f9;
+	--sheet: #f7f9fb;
+	--card: #f2f5f8;
+	--card-2: #eceff4;
+	--line: #d5dbe4;
+	--line-soft: #e1e6ed;
+	--line-strong: #b7c0cd;
+	--ink: #18202c;
+	--ink-2: #2c3645;
+	--muted: #5d6878;
+	--muted-2: #7c8797;
+
+	--green: #cdebd9;
+	--green-2: #a9dcbf;
+	--green-3: #2f9e6a;
+	--violet: #e1defa;
+	--violet-ink: #4b3fbf;
+	--orange: #fde2c4;
+	--rust: #e0663a;
+	--blue: #d4e6fb;
+	--blue-ink: #1d5fae;
+
+	/* Semantic math tones used by the scene engine (tone="given" → --tone-given). */
+	--tone-ink: var(--ink);
+	--tone-muted: var(--muted-2);
+	--tone-given: #f0b65a;
+	--tone-unknown: var(--violet-ink);
+	--tone-result: #208a5a;
+	--tone-error: #d13c3c;
+	--tone-accent: var(--rust);
+	--tone-blue: #2f6fd0;
+	--tone-teal: #158f8a;
+
+	/* Module colours */
+	--mod-sand: #e4e0d6;
+	--mod-green: var(--green);
+	--mod-violet: var(--violet);
+	--mod-orange: var(--orange);
+	--mod-blue: var(--blue);
+	--mod-teal: #cdeceb;
+	--mod-pink: #f7d6e0;
+
+	--brand-soft: #d4e6fb;
+	--brand-2: #a9cbf3;
+	--brand: #1d5fae;
+	--radius: 12px;
+	--radius-sm: 8px;
+	--pop-shadow: 1.5px 2.5px 0 var(--ink);
+	--card-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 10px 22px -16px rgb(0 0 0 / 0.25);
+
+	--font-ui: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+
+	--paper: #121821;
+	--paper-2: #151c26;
+	--sheet: #19212c;
+	--card: #1b2430;
+	--card-2: #18202a;
+	--line: #273241;
+	--line-soft: #1e2733;
+	--line-strong: #3d4b5e;
+	--ink: #e7edf5;
+	--ink-2: #cdd6e2;
+	--muted: #95a2b3;
+	--muted-2: #7b889a;
+
+	--green: #1f4434;
+	--green-2: #183627;
+	--green-3: #5fd39a;
+	--violet: #2f2a5e;
+	--violet-ink: #b3abff;
+	--orange: #4d3a24;
+	--blue: #1f3a5c;
+	--blue-ink: #8fc2ff;
+
+	--tone-given: #f2bf62;
+	--tone-result: #5fd39a;
+	--tone-error: #ff6b6b;
+	--tone-blue: #79aefc;
+	--tone-teal: #4fd1c5;
+
+	--mod-sand: #3a3a34;
+	--mod-teal: #1d4140;
+	--mod-pink: #4e2a38;
+
+	--brand-soft: #1f3a5c;
+	--brand-2: #2b4f7d;
+	--brand: #8fc2ff;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+	--card-shadow: 0 10px 22px -16px rgb(0 0 0 / 0.7);
+	--rust: #ff8a5c;
+}
+
+/* Designed for Science's shared pages. */
+:root:not([data-site]) {
+	--paper: #f1f0f7;
+	--paper-2: #f6f5fa;
+	--sheet: #f9f8fc;
+	--card: #f3f2f9;
+	--card-2: #ecebf4;
+	--line: #d9d6e6;
+	--line-soft: #e4e2ee;
+	--line-strong: #bcb7d0;
+	--ink: #1d1a2e;
+	--ink-2: #312d45;
+	--muted: #625d78;
+	--muted-2: #817c97;
+	--brand-soft: #e1defa;
+	--brand-2: #c4bdf3;
+	--brand: #4a3fb0;
+}
+
+:root:not([data-site])[data-theme='dark'] {
+	--paper: #15131f;
+	--paper-2: #181624;
+	--sheet: #1e1b2b;
+	--card: #211e30;
+	--card-2: #1b1928;
+	--line: #2f2b42;
+	--line-soft: #242134;
+	--line-strong: #47425e;
+	--ink: #ebe9f5;
+	--ink-2: #d2cfe2;
+	--muted: #a39fba;
+	--muted-2: #858099;
+	--brand-soft: #2f2a5e;
+	--brand-2: #403a7a;
+	--brand: #b3abff;
+}
+
+/* Physics. */
+:root[data-site='physics'] {
+	--paper: #f4efe6;
+	--paper-2: #f8f4ed;
+	--sheet: #fbf8f3;
+	--card: #f6f1e8;
+	--card-2: #efe8dc;
+	--line: #e0d5c3;
+	--line-soft: #e9e0d2;
+	--line-strong: #c7b8a0;
+	--ink: #261d12;
+	--ink-2: #3b3023;
+	--muted: #6f6353;
+	--muted-2: #8d806e;
+	--brand-soft: #fde2c4;
+	--brand-2: #f8c690;
+	--brand: #b8541c;
+}
+
+:root[data-site='physics'][data-theme='dark'] {
+	--paper: #19140f;
+	--paper-2: #1d1813;
+	--sheet: #231d17;
+	--card: #272019;
+	--card-2: #211b15;
+	--line: #3a3025;
+	--line-soft: #2b231b;
+	--line-strong: #55473a;
+	--ink: #f3ece2;
+	--ink-2: #ddd2c3;
+	--muted: #b1a492;
+	--muted-2: #908371;
+	--brand-soft: #4d3a24;
+	--brand-2: #6b4f2e;
+	--brand: #ffa463;
+}
+
+/* Chemistry. */
+:root[data-site='chemistry'] {
+	--paper: #ebf2ee;
+	--paper-2: #f1f6f3;
+	--sheet: #f5f9f7;
+	--card: #eff5f1;
+	--card-2: #e7efea;
+	--line: #cfdcd4;
+	--line-soft: #dce7e0;
+	--line-strong: #adc1b5;
+	--ink: #14231b;
+	--ink-2: #273a30;
+	--muted: #56685e;
+	--muted-2: #76887d;
+	--brand-soft: #cdebd9;
+	--brand-2: #a9dcbf;
+	--brand: #1f8a5b;
+}
+
+:root[data-site='chemistry'][data-theme='dark'] {
+	--paper: #0f1914;
+	--paper-2: #121d18;
+	--sheet: #16231d;
+	--card: #192820;
+	--card-2: #15211b;
+	--line: #24372d;
+	--line-soft: #1b2a22;
+	--line-strong: #385144;
+	--ink: #e4f2ea;
+	--ink-2: #c8dccf;
+	--muted: #93ab9e;
+	--muted-2: #78907f;
+	--brand-soft: #1f4434;
+	--brand-2: #2a5a44;
+	--brand: #5fd39a;
+}
+
+/* Botany ("Leaf") and zoology ("Coral"): generated like the colour themes
+   below (scratchpad palettes.py), from one hue each. */
+:root[data-site='botany'] {
+	--paper: #f0f3ec;
+	--paper-2: #f5f7f2;
+	--sheet: #f8f9f6;
+	--card: #f4f6f1;
+	--card-2: #eff2eb;
+	--line: #dae0d1;
+	--line-soft: #e6eae1;
+	--line-strong: #bec7b2;
+	--ink: #1e2317;
+	--ink-2: #323928;
+	--muted: #68725a;
+	--muted-2: #869178;
+	--brand-soft: #e6f8ce;
+	--brand-2: #ceefa4;
+	--brand: #527722;
+}
+:root[data-site='botany'][data-theme='dark'] {
+	--paper: #14170f;
+	--paper-2: #171b12;
+	--sheet: #1d2117;
+	--card: #21251a;
+	--card-2: #1a1e15;
+	--line: #343b2b;
+	--line-soft: #272c20;
+	--line-strong: #4e5742;
+	--ink: #ebeee7;
+	--ink-2: #d4dace;
+	--muted: #a4ad9a;
+	--muted-2: #89927d;
+	--brand-soft: #3b4b26;
+	--brand-2: #506435;
+	--brand: #bfed82;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-site='zoology'] {
+	--paper: #f3edec;
+	--paper-2: #f7f3f2;
+	--sheet: #f9f7f6;
+	--card: #f6f2f1;
+	--card-2: #f2eceb;
+	--line: #e0d4d1;
+	--line-soft: #eae3e1;
+	--line-strong: #c7b6b2;
+	--ink: #231a17;
+	--ink-2: #392b28;
+	--muted: #725f5a;
+	--muted-2: #917d78;
+	--brand-soft: #fad5cc;
+	--brand-2: #f3b1a0;
+	--brand: #953a23;
+}
+:root[data-site='zoology'][data-theme='dark'] {
+	--paper: #17110f;
+	--paper-2: #1b1412;
+	--sheet: #211917;
+	--card: #251d1a;
+	--card-2: #1e1715;
+	--line: #3b2e2b;
+	--line-soft: #2c2320;
+	--line-strong: #574642;
+	--ink: #eee8e7;
+	--ink-2: #dad0ce;
+	--muted: #ad9d9a;
+	--muted-2: #92817d;
+	--brand-soft: #4d2c23;
+	--brand-2: #673d32;
+	--brand: #f2947d;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+
+/*
+ * Colour themes the learner picks in Settings (<html data-palette>). They
+ * come after the subject looks above, so a chosen theme wins everywhere;
+ * without data-palette each subject keeps its own look. Each theme is one
+ * hue: paper, lines and ink lightly tinted, the brand colour strong. Brand
+ * text keeps at least 4.5:1 contrast on the page in light and dark.
+ */
+:root[data-palette='slate'] {
+	--paper: #eceff3;
+	--paper-2: #f2f4f7;
+	--sheet: #f6f8f9;
+	--card: #f1f3f6;
+	--card-2: #ebeef2;
+	--line: #d1d8e0;
+	--line-soft: #e1e5ea;
+	--line-strong: #b2bbc7;
+	--ink: #171d23;
+	--ink-2: #282f39;
+	--muted: #5a6472;
+	--muted-2: #788391;
+	--brand-soft: #cde0f9;
+	--brand-2: #a2c4f1;
+	--brand: #275591;
+}
+:root[data-palette='slate'][data-theme='dark'] {
+	--paper: #0f1317;
+	--paper-2: #12161b;
+	--sheet: #171b21;
+	--card: #1a1f25;
+	--card-2: #15191e;
+	--line: #2b323b;
+	--line-soft: #20252c;
+	--line-strong: #424b57;
+	--ink: #e7eaee;
+	--ink-2: #ced3da;
+	--muted: #9aa2ad;
+	--muted-2: #7d8692;
+	--brand-soft: #25354c;
+	--brand-2: #344965;
+	--brand: #80b0ef;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='sand'] {
+	--paper: #f3efec;
+	--paper-2: #f7f4f2;
+	--sheet: #f9f8f6;
+	--card: #f6f3f1;
+	--card-2: #f2eeeb;
+	--line: #e0d8d1;
+	--line-soft: #eae5e1;
+	--line-strong: #c7bcb2;
+	--ink: #231d17;
+	--ink-2: #393028;
+	--muted: #72655a;
+	--muted-2: #918378;
+	--brand-soft: #fbe1cb;
+	--brand-2: #f4c59f;
+	--brand: #9e551a;
+}
+:root[data-palette='sand'][data-theme='dark'] {
+	--paper: #17130f;
+	--paper-2: #1b1612;
+	--sheet: #211c17;
+	--card: #251f1a;
+	--card-2: #1e1915;
+	--line: #3b322b;
+	--line-soft: #2c2620;
+	--line-strong: #574b42;
+	--ink: #eeeae7;
+	--ink-2: #dad3ce;
+	--muted: #ada29a;
+	--muted-2: #92867d;
+	--brand-soft: #503620;
+	--brand-2: #6b492e;
+	--brand: #f8b177;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='mint'] {
+	--paper: #ecf3f0;
+	--paper-2: #f2f7f5;
+	--sheet: #f6f9f8;
+	--card: #f1f6f4;
+	--card-2: #ebf2ef;
+	--line: #d1e0d9;
+	--line-soft: #e1eae6;
+	--line-strong: #b2c7bd;
+	--ink: #17231e;
+	--ink-2: #283931;
+	--muted: #5a7267;
+	--muted-2: #789185;
+	--brand-soft: #ccfae4;
+	--brand-2: #a0f3cc;
+	--brand: #1d7c50;
+}
+:root[data-palette='mint'][data-theme='dark'] {
+	--paper: #0f1713;
+	--paper-2: #121b17;
+	--sheet: #17211c;
+	--card: #1a2520;
+	--card-2: #151e1a;
+	--line: #2b3b34;
+	--line-soft: #202c27;
+	--line-strong: #42574d;
+	--ink: #e7eeeb;
+	--ink-2: #cedad4;
+	--muted: #9aada4;
+	--muted-2: #7d9288;
+	--brand-soft: #234d39;
+	--brand-2: #32674e;
+	--brand: #7df2bc;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='iris'] {
+	--paper: #edecf3;
+	--paper-2: #f3f2f7;
+	--sheet: #f7f6f9;
+	--card: #f2f1f6;
+	--card-2: #ecebf2;
+	--line: #d3d1e0;
+	--line-soft: #e2e1ea;
+	--line-strong: #b5b2c7;
+	--ink: #191723;
+	--ink-2: #2a2839;
+	--muted: #5d5a72;
+	--muted-2: #7b7891;
+	--brand-soft: #d5d0f6;
+	--brand-2: #b1a8eb;
+	--brand: #3b3088;
+}
+:root[data-palette='iris'][data-theme='dark'] {
+	--paper: #100f17;
+	--paper-2: #13121b;
+	--sheet: #181721;
+	--card: #1c1a25;
+	--card-2: #16151e;
+	--line: #2d2b3b;
+	--line-soft: #22202c;
+	--line-strong: #454257;
+	--ink: #e8e7ee;
+	--ink-2: #cfceda;
+	--muted: #9c9aad;
+	--muted-2: #7f7d92;
+	--brand-soft: #2c2848;
+	--brand-2: #3e3861;
+	--brand: #9487e8;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='leaf'] {
+	--paper: #f0f3ec;
+	--paper-2: #f5f7f2;
+	--sheet: #f8f9f6;
+	--card: #f4f6f1;
+	--card-2: #eff2eb;
+	--line: #dae0d1;
+	--line-soft: #e6eae1;
+	--line-strong: #bec7b2;
+	--ink: #1e2317;
+	--ink-2: #323928;
+	--muted: #68725a;
+	--muted-2: #869178;
+	--brand-soft: #e6f8ce;
+	--brand-2: #ceefa4;
+	--brand: #527722;
+}
+:root[data-palette='leaf'][data-theme='dark'] {
+	--paper: #14170f;
+	--paper-2: #171b12;
+	--sheet: #1d2117;
+	--card: #21251a;
+	--card-2: #1a1e15;
+	--line: #343b2b;
+	--line-soft: #272c20;
+	--line-strong: #4e5742;
+	--ink: #ebeee7;
+	--ink-2: #d4dace;
+	--muted: #a4ad9a;
+	--muted-2: #89927d;
+	--brand-soft: #3b4b26;
+	--brand-2: #506435;
+	--brand: #bfed82;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='coral'] {
+	--paper: #f3edec;
+	--paper-2: #f7f3f2;
+	--sheet: #f9f7f6;
+	--card: #f6f2f1;
+	--card-2: #f2eceb;
+	--line: #e0d4d1;
+	--line-soft: #eae3e1;
+	--line-strong: #c7b6b2;
+	--ink: #231a17;
+	--ink-2: #392b28;
+	--muted: #725f5a;
+	--muted-2: #917d78;
+	--brand-soft: #fad5cc;
+	--brand-2: #f3b1a0;
+	--brand: #953a23;
+}
+:root[data-palette='coral'][data-theme='dark'] {
+	--paper: #17110f;
+	--paper-2: #1b1412;
+	--sheet: #211917;
+	--card: #251d1a;
+	--card-2: #1e1715;
+	--line: #3b2e2b;
+	--line-soft: #2c2320;
+	--line-strong: #574642;
+	--ink: #eee8e7;
+	--ink-2: #dad0ce;
+	--muted: #ad9d9a;
+	--muted-2: #92817d;
+	--brand-soft: #4d2c23;
+	--brand-2: #673d32;
+	--brand: #f2947d;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='ocean'] {
+	--paper: #ecf3f3;
+	--paper-2: #f2f7f7;
+	--sheet: #f6f9f9;
+	--card: #f1f6f6;
+	--card-2: #ebf1f2;
+	--line: #d1dfe0;
+	--line-soft: #e1eaea;
+	--line-strong: #b2c6c7;
+	--ink: #172323;
+	--ink-2: #283839;
+	--muted: #5a7172;
+	--muted-2: #789091;
+	--brand-soft: #cbf8fb;
+	--brand-2: #9feff4;
+	--brand: #177b82;
+}
+:root[data-palette='ocean'][data-theme='dark'] {
+	--paper: #0f1617;
+	--paper-2: #121a1b;
+	--sheet: #172021;
+	--card: #1a2525;
+	--card-2: #151d1e;
+	--line: #2b3a3b;
+	--line-soft: #202b2c;
+	--line-strong: #425657;
+	--ink: #e7eeee;
+	--ink-2: #ced9da;
+	--muted: #9aacad;
+	--muted-2: #7d9092;
+	--brand-soft: #214d50;
+	--brand-2: #2f666a;
+	--brand: #77eff8;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='rose'] {
+	--paper: #f3ecef;
+	--paper-2: #f7f2f4;
+	--sheet: #f9f6f8;
+	--card: #f6f1f3;
+	--card-2: #f2ebee;
+	--line: #e0d1d7;
+	--line-soft: #eae1e5;
+	--line-strong: #c7b2bb;
+	--ink: #23171c;
+	--ink-2: #39282f;
+	--muted: #725a64;
+	--muted-2: #917882;
+	--brand-soft: #f9cdde;
+	--brand-2: #f2a1c1;
+	--brand: #932551;
+}
+:root[data-palette='rose'][data-theme='dark'] {
+	--paper: #170f12;
+	--paper-2: #1b1216;
+	--sheet: #21171b;
+	--card: #251a1f;
+	--card-2: #1e1519;
+	--line: #3b2b31;
+	--line-soft: #2c2025;
+	--line-strong: #57424a;
+	--ink: #eee7ea;
+	--ink-2: #daced2;
+	--muted: #ad9aa1;
+	--muted-2: #927d85;
+	--brand-soft: #4c2434;
+	--brand-2: #663347;
+	--brand: #f17eac;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='plum'] {
+	--paper: #f2ecf3;
+	--paper-2: #f6f2f7;
+	--sheet: #f9f6f9;
+	--card: #f5f1f6;
+	--card-2: #f0ebf2;
+	--line: #dcd1e0;
+	--line-soft: #e8e1ea;
+	--line-strong: #c2b2c7;
+	--ink: #201723;
+	--ink-2: #352839;
+	--muted: #6c5a72;
+	--muted-2: #8b7891;
+	--brand-soft: #ecd2f4;
+	--brand-2: #d9abe8;
+	--brand: #6f3582;
+}
+:root[data-palette='plum'][data-theme='dark'] {
+	--paper: #150f17;
+	--paper-2: #19121b;
+	--sheet: #1f1721;
+	--card: #231a25;
+	--card-2: #1c151e;
+	--line: #372b3b;
+	--line-soft: #29202c;
+	--line-strong: #524257;
+	--ink: #ece7ee;
+	--ink-2: #d7ceda;
+	--muted: #a89aad;
+	--muted-2: #8c7d92;
+	--brand-soft: #3f2a46;
+	--brand-2: #553b5e;
+	--brand: #ce8be4;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='sky'] {
+	--paper: #ecf1f3;
+	--paper-2: #f2f5f7;
+	--sheet: #f6f8f9;
+	--card: #f1f4f6;
+	--card-2: #ebeff2;
+	--line: #d1dae0;
+	--line-soft: #e1e7ea;
+	--line-strong: #b2bfc7;
+	--ink: #171f23;
+	--ink-2: #283239;
+	--muted: #5a6972;
+	--muted-2: #788891;
+	--brand-soft: #cbe9fb;
+	--brand-2: #9fd3f4;
+	--brand: #146da3;
+}
+:root[data-palette='sky'][data-theme='dark'] {
+	--paper: #0f1417;
+	--paper-2: #12171b;
+	--sheet: #171d21;
+	--card: #1a2125;
+	--card-2: #151b1e;
+	--line: #2b353b;
+	--line-soft: #20282c;
+	--line-strong: #424f57;
+	--ink: #e7ebee;
+	--ink-2: #ced5da;
+	--muted: #9aa5ad;
+	--muted-2: #7d8a92;
+	--brand-soft: #1e3e52;
+	--brand-2: #2c546d;
+	--brand: #77c7f8;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='sunflower'] {
+	--paper: #f3f1ec;
+	--paper-2: #f7f6f2;
+	--sheet: #f9f9f6;
+	--card: #f6f5f1;
+	--card-2: #f2f0eb;
+	--line: #e0dcd1;
+	--line-soft: #eae8e1;
+	--line-strong: #c7c2b2;
+	--ink: #232017;
+	--ink-2: #393428;
+	--muted: #726c5a;
+	--muted-2: #918b78;
+	--brand-soft: #fbeecb;
+	--brand-2: #f4dd9f;
+	--brand: #84640b;
+}
+:root[data-palette='sunflower'][data-theme='dark'] {
+	--paper: #17150f;
+	--paper-2: #1b1812;
+	--sheet: #211e17;
+	--card: #25221a;
+	--card-2: #1e1c15;
+	--line: #3b372b;
+	--line-soft: #2c2920;
+	--line-strong: #575142;
+	--ink: #eeece7;
+	--ink-2: #dad6ce;
+	--muted: #ada89a;
+	--muted-2: #928c7d;
+	--brand-soft: #55451b;
+	--brand-2: #705d29;
+	--brand: #f8d677;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+:root[data-palette='graphite'] {
+	--paper: #efeff0;
+	--paper-2: #f4f4f5;
+	--sheet: #f8f8f8;
+	--card: #f3f3f4;
+	--card-2: #eeeeef;
+	--line: #d7d8da;
+	--line-soft: #e5e5e6;
+	--line-strong: #bbbcbe;
+	--ink: #1c1d1e;
+	--ink-2: #2f3032;
+	--muted: #646568;
+	--muted-2: #828487;
+	--brand-soft: #dce1ea;
+	--brand-2: #bec6d5;
+	--brand: #3c3e44;
+}
+:root[data-palette='graphite'][data-theme='dark'] {
+	--paper: #121314;
+	--paper-2: #161617;
+	--sheet: #1b1c1d;
+	--card: #1f2021;
+	--card-2: #19191a;
+	--line: #323334;
+	--line-soft: #252627;
+	--line-strong: #4b4c4e;
+	--ink: #eaeaeb;
+	--ink-2: #d3d3d5;
+	--muted: #a2a3a5;
+	--muted-2: #858789;
+	--brand-soft: #36373a;
+	--brand-2: #4a4c4f;
+	--brand: #a5b1ca;
+	--pop-shadow: 1.5px 2.5px 0 #05080c;
+}
+/* High contrast: pure black on white (and white on black), strong lines. */
+:root[data-palette='contrast'] {
+	--paper: #ffffff;
+	--paper-2: #ffffff;
+	--sheet: #ffffff;
+	--card: #ffffff;
+	--card-2: #f2f2f2;
+	--line: #6b6b6b;
+	--line-soft: #9a9a9a;
+	--line-strong: #000000;
+	--ink: #000000;
+	--ink-2: #000000;
+	--muted: #2b2b2b;
+	--muted-2: #404040;
+	--brand-soft: #fff1a8;
+	--brand-2: #ffd84d;
+	--brand: #0033cc;
+}
+:root[data-palette='contrast'][data-theme='dark'] {
+	--paper: #000000;
+	--paper-2: #000000;
+	--sheet: #000000;
+	--card: #000000;
+	--card-2: #121212;
+	--line: #9a9a9a;
+	--line-soft: #6b6b6b;
+	--line-strong: #ffffff;
+	--ink: #ffffff;
+	--ink-2: #ffffff;
+	--muted: #e0e0e0;
+	--muted-2: #cfcfcf;
+	--brand-soft: #3a3300;
+	--brand-2: #5c5000;
+	--brand: #ffe14d;
+	--pop-shadow: 1.5px 2.5px 0 #ffffff;
+}
+
+/*
+ * The modern look (2026-12-10), layered over the palettes above: white cards
+ * on a lightly tinted page, thin light edges and soft shadows instead of ink
+ * outlines and offset "sticker" shadows, rounder corners, and a vivid
+ * gradient per course for primary buttons, highlights and the hero.
+ * Palettes still set the page tint, ink and brand; this sets surfaces,
+ * edges, shadows and the gradient.
+ */
+:root {
+	--radius: 16px;
+	--radius-sm: 12px;
+	--radius-lg: 24px;
+	/* The header's height (the lesson player fits the window below it). */
+	--topbar-h: 64px;
+	/* Hairline edge of cards, buttons and controls. */
+	--edge: color-mix(in srgb, var(--line) 75%, transparent);
+	--pop-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 28px -14px rgb(15 23 42 / 0.22);
+	--card-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 22px -14px rgb(15 23 42 / 0.18);
+	--lift-shadow: 0 2px 6px rgb(15 23 42 / 0.06), 0 22px 40px -18px rgb(15 23 42 / 0.3);
+	/* The course's gradient (primary buttons, hero words, badges). */
+	--grad-from: #2563eb;
+	--grad-to: #4f46e5;
+	--grad: linear-gradient(135deg, var(--grad-from), var(--grad-to));
+	/* A warm second gradient for secondary calls to action. */
+	--grad-warm: linear-gradient(135deg, #f59e0b, #f43f5e);
+	--glow: color-mix(in srgb, var(--grad-to) 45%, transparent);
+	--glow-warm: rgb(244 63 94 / 0.38);
+	--on-grad: #ffffff;
+}
+:root:not([data-site]) {
+	--grad-from: #6366f1;
+	--grad-to: #a855f7;
+}
+:root[data-site='physics'] {
+	--grad-from: #f97316;
+	--grad-to: #e11d48;
+}
+:root[data-site='chemistry'] {
+	--grad-from: #10b981;
+	--grad-to: #0d9488;
+}
+:root[data-site='botany'] {
+	--grad-from: #65a30d;
+	--grad-to: #16a34a;
+}
+:root[data-site='zoology'] {
+	--grad-from: #f43f5e;
+	--grad-to: #c026d3;
+}
+/* Light: white surfaces on the tinted page. */
+:root:not([data-theme='dark']) {
+	--sheet: #ffffff;
+	--card: #ffffff;
+}
+:root[data-theme='dark'] {
+	--edge: color-mix(in srgb, var(--line) 90%, transparent);
+	--pop-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 30px -14px rgb(0 0 0 / 0.7);
+	--card-shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 10px 24px -14px rgb(0 0 0 / 0.6);
+	--lift-shadow: 0 2px 6px rgb(0 0 0 / 0.35), 0 24px 44px -18px rgb(0 0 0 / 0.8);
+	--glow: color-mix(in srgb, var(--grad-to) 35%, transparent);
+	--glow-warm: rgb(244 63 94 / 0.28);
+}

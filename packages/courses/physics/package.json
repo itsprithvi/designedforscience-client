@@ -1,0 +1,27 @@
+{
+	"name": "@dfs/course-physics",
+	"version": "0.0.1",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./full": "./src/full.ts"
+	},
+	"scripts": {
+		"check": "tsc -p .",
+		"test": "vitest --run",
+		"generate": "UPDATE=1 vitest --run src/course.test.ts"
+	},
+	"dependencies": {
+		"@dfs/content": "workspace:*",
+		"@dfs/engine": "workspace:*",
+		"@dfs/kit-math-2d": "workspace:*",
+		"@dfs/kit-iso-3d": "workspace:*",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@types/node": "^24.19.2",
+		"typescript": "^6.0.3",
+		"vitest": "^5.1.0"
+	}
+}

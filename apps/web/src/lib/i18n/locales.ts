@@ -1,0 +1,26 @@
+/** Native names for the language picker. Add one line per new locale. */
+export const localeNames: Record<string, string> = {
+	en: 'English',
+	hi: 'हिन्दी',
+	bn: 'বাংলা',
+	te: 'తెలుగు',
+	mr: 'मराठी',
+	ta: 'தமிழ்',
+	gu: 'ગુજરાતી',
+	kn: 'ಕನ್ನಡ',
+	ml: 'മലയാളം',
+	pa: 'ਪੰਜਾਬੀ',
+	or: 'ଓଡ଼ିଆ',
+	ur: 'اردو',
+	ar: 'العربية',
+	es: 'Español',
+	fr: 'Français',
+	de: 'Deutsch',
+	pt: 'Português',
+	ru: 'Русский',
+	zh: '简体中文',
+	ja: '日本語',
+	ko: '한국어',
+	id: 'Bahasa Indonesia',
+	tr: 'Türkçe'
+};

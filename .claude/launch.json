@@ -1,0 +1,30 @@
+{
+	"version": "0.0.1",
+	"configurations": [
+		{
+			"name": "science",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": [
+				"--dir",
+				"/Users/preethi-20489/Development/others/designedforscience-client",
+				"dev"
+			],
+			"port": 5180
+		},
+		{
+			"name": "science-check",
+			"runtimeExecutable": "pnpm",
+			"runtimeArgs": [
+				"--dir",
+				"/Users/preethi-20489/Development/others/designedforscience-client/apps/web",
+				"exec",
+				"vite",
+				"dev",
+				"--port",
+				"5181",
+				"--strictPort"
+			],
+			"port": 5181
+		}
+	]
+}
