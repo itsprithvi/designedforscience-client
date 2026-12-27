@@ -1,0 +1,9 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "designedforscience-client",
+	"compatibility_date": "2026-12-27",
+	"assets": {
+		"directory": "./build"
+	},
+	"observability": { "enabled": true }
+}
