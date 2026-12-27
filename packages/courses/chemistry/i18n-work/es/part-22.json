@@ -340,7 +340,7 @@
 	"7899": "$-E_a/R$",
 	"7900": "$E_a/R$",
 	"7901": "$-R/E_a$",
-	"7902": "$E_a = 6000 \\times 8.31 = 49\\,860$ J/mol $\\approx 49,9$ kJ/mol.",
+	"7902": "$E_a = 6000 \\times 8.31 = 49\\,860$ J/mol $\\approx 49.9$ kJ/mol.",
 	"7903": "Una gráfica de $\\ln k$ frente a $1/T$ tiene una pendiente de −6000 K. ¿Cuál es $E_a$ en kJ/mol? ($R = 8.31$ J/(mol K))",
 	"7904": "Un $E_a$ menor hace el exponente menos negativo, por lo que una mayor fracción de colisiones supera la colina.",
 	"7905": "Un catalizador reduce $E_a$. En $k = A\\,e^{-E_a/RT}$, ¿por qué $k$ se hace mayor?",

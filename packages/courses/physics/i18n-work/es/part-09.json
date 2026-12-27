@@ -268,7 +268,7 @@
 	"3147": "El kelvin (K) es la escala de temperatura para gases. Para convertir °C a kelvin, suma 273: 27 °C son 300 K.",
 	"3148": "+ una lata sellada en la llama, un termómetro y un manómetro",
 	"3149": "El aire en una lata sellada se calienta de 10 °C a 20 °C. La temperatura en °C se ha duplicado. ¿Qué ocurre con la presión?",
-	"3150": "En kelvin, 10 °C son 283 K y 20 °C son 293 K. Eso es solo un pequeño paso: $293 \\div 283 = 1{,}035$, por lo que la presión sube <b>aproximadamente un 3,5 %</b>.",
+	"3150": "En kelvin, 10 °C son 283 K y 20 °C son 293 K. Eso es solo un pequeño paso: $293 \\div 283 = 1.035$, por lo que la presión sube <b>aproximadamente un 3,5 %</b>.",
 	"3151": "Sigue la línea hacia abajo: la presión llegaría a cero a −273 °C. Este es el <b>cero absoluto</b>, lo más frío que puede existir, donde las partículas tienen el mínimo movimiento posible. La escala kelvin comienza allí: 0 K = −273 °C.",
 	"3152": "Nunca uses °C en una ley de gases. 0 °C es solo la temperatura a la que el agua se congela, no donde las partículas se detienen. Convierte a kelvin primero sumando 273.",
 	"3153": "− lata y llama",

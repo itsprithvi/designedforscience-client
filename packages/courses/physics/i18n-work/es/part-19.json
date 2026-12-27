@@ -159,7 +159,7 @@
 	"6638": "Esta es la eficiencia del módulo de energía: energía útil que sale ÷ energía total que entra. Para un motor, la parte útil es el trabajo y la entrada es el calor.",
 	"6639": "+ diagrama del motor: lado caliente, motor, lado frío",
 	"6640": "En 1824, Sadi Carnot encontró el mejor motor posible. Toma calor solo a la temperatura caliente $T_H$ (una expansión isotérmica lenta), se enfría expandiéndose adiabáticamente, cede calor solo a la temperatura fría $T_C$ (una compresión isotérmica lenta), y luego se comprime adiabáticamente de vuelta al inicio.",
-	"6641": "En la última lección, un cambio isotérmico tomó $nRT \\ln(\\text{relación de volúmenes})$ de calor. Las dos carreras adiabáticas hacen iguales ambas relaciones de volúmenes (2 aquí), así que $Q_C \\div Q_H = T_C \\div T_H$, con temperaturas en kelvin. Así, la mejor eficiencia es <b>$\\eta = 1 - T_C \\div T_H$</b>.",
+	"6641": "En la última lección, un cambio isotérmico tomó $nRT \\ln(\\text{volume ratio})$ de calor. Las dos carreras adiabáticas hacen iguales ambas relaciones de volúmenes (2 aquí), así que $Q_C \\div Q_H = T_C \\div T_H$, con temperaturas en kelvin. Así, la mejor eficiencia es <b>$\\eta = 1 - T_C \\div T_H$</b>.",
 	"6642": "Entre 400 K y 300 K, incluso el motor de Carnot convierte solo el 25% de su calor en trabajo. La siguiente lección muestra por qué ningún motor puede superarlo.",
 	"6643": "− diagrama del motor",
 	"6644": "+ el ciclo de Carnot en un diagrama p–V",
