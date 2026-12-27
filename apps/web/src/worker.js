@@ -3,7 +3,7 @@
  * Proxies /api/* to the Go backend; everything else is served as a static asset.
  */
 
-const API_ORIGIN = 'http://143.110.182.18:8080';
+const API_ORIGIN = 'https://api.designedforscience.com';
 
 export default {
 	async fetch(request, env) {
