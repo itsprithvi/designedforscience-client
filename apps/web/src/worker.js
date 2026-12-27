@@ -11,9 +11,12 @@ export default {
 
 		if (url.pathname.startsWith('/api/')) {
 			const target = new URL(url.pathname + url.search, API_ORIGIN);
+			const headers = new Headers(request.headers);
+			headers.set('X-Forwarded-Host', url.hostname);
+			headers.set('X-Forwarded-Proto', url.protocol.replace(':', ''));
 			const proxied = new Request(target, {
 				method: request.method,
-				headers: request.headers,
+				headers,
 				body: request.method !== 'GET' && request.method !== 'HEAD' ? request.body : undefined,
 				redirect: 'follow',
 			});
