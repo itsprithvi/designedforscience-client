@@ -2,8 +2,10 @@
 	"$schema": "../../node_modules/wrangler/config-schema.json",
 	"name": "designedforscience-client",
 	"compatibility_date": "2026-12-27",
+	"main": "./src/worker.js",
 	"assets": {
-		"directory": "./build"
+		"directory": "./build",
+		"binding": "ASSETS"
 	},
 	"observability": { "enabled": true }
 }
