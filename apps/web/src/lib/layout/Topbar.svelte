@@ -16,6 +16,7 @@
 	import LocalePicker from './LocalePicker.svelte';
 	import ThemeToggle from './ThemeToggle.svelte';
 	import AccountButton from './AccountButton.svelte';
+	import ContributorButton from './ContributorButton.svelte';
 
 	const site = $derived(currentSite());
 	const home = $derived(page.url.pathname === '/');
@@ -38,6 +39,7 @@
 		<LocalePicker />
 		<ThemeToggle />
 		<AccountButton />
+		<ContributorButton />
 	</div>
 </header>
 

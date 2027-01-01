@@ -1,12 +1,9 @@
 <script lang="ts">
 	import '#lib/styles/app.css';
-	import { onMount } from 'svelte';
 	import { fontsFor } from '#lib/i18n/fonts.ts';
 	import { lang, startLocale } from '#lib/i18n/locale.svelte.ts';
 	import Topbar from '#lib/layout/Topbar.svelte';
 	import Footer from '#lib/layout/Footer.svelte';
-	import SignInDialog from '#lib/account/SignInDialog.svelte';
-	import { session } from '#lib/account/session.svelte.ts';
 	import { currentSite } from '#lib/courses.ts';
 	import faviconScience from '#lib/assets/favicon-science.svg';
 	import faviconMath from '#lib/assets/favicon-math.svg';
@@ -15,6 +12,7 @@
 	import faviconBotany from '#lib/assets/favicon-botany.svg';
 	import faviconZoology from '#lib/assets/favicon-zoology.svg';
 	import type { LayoutProps } from './$types';
+	import { onMount } from 'svelte';
 
 	let { children }: LayoutProps = $props();
 
@@ -29,8 +27,6 @@
 	};
 	const favicon = $derived(site ? favicons[site] : faviconScience);
 
-	// Colours follow the course (tokens.css). app.html sets this before the
-	// first paint; this keeps it right when moving between courses.
 	$effect(() => {
 		if (site) document.documentElement.dataset.site = site;
 		else delete document.documentElement.dataset.site;
@@ -38,7 +34,6 @@
 
 	onMount(() => {
 		void startLocale();
-		void session.start();
 	});
 </script>
 
@@ -49,7 +44,6 @@
 	<link rel="stylesheet" href={fonts.href} />
 </svelte:head>
 
-<!-- Messages are read once per render, so a language change re-renders everything. -->
 {#key lang.current}
 	<div class="app" style:font-family={fonts.stack} style:--font-mono={fonts.mono}>
 		<Topbar />
@@ -58,7 +52,6 @@
 		</main>
 		<Footer />
 	</div>
-	<SignInDialog />
 {/key}
 
 <style>

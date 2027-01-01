@@ -1,9 +1,7 @@
 /*
  * The ONE place progress is stored, one store per course (lesson ids are
  * only unique within a course). Always kept in this browser (localStorage),
- * so learning works signed out and offline. When signed in,
- * lib/account/session.svelte.ts syncs each course with the server: it
- * merges on sign-in (`merge`) and uploads changed lessons (`onChange`).
+ * so learning works offline across sessions.
  *
  * `progress` is the current course's store (from the address);
  * `progressOf(site)` is any course's.

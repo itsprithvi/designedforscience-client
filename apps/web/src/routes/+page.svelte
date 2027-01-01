@@ -106,15 +106,6 @@
 	{/each}
 </section>
 
-<section class="member">
-	<span class="cup" aria-hidden="true">☕</span>
-	<div>
-		<h2>{m.free_title()}</h2>
-		<p>{m.free_lead()}</p>
-	</div>
-	<a class="btn btn--warm" href={routes.support()}>{m.support()}</a>
-</section>
-
 <style>
 	/* ── Hero ─────────────────────────────────────────────── */
 	.hero {
@@ -343,35 +334,6 @@
 		font-weight: 700;
 	}
 
-	/* ── Support ──────────────────────────────────────────── */
-	.member {
-		display: flex;
-		align-items: center;
-		gap: 20px;
-		max-width: 880px;
-		margin: 0 auto 48px;
-		padding: 24px 28px;
-		background: linear-gradient(135deg, rgb(245 158 11 / 0.1), rgb(244 63 94 / 0.1)), var(--sheet);
-		border: 1px solid var(--edge);
-		border-radius: var(--radius-lg);
-		box-shadow: var(--card-shadow);
-	}
-	.cup {
-		font-size: 36px;
-	}
-	.member div {
-		flex: 1;
-	}
-	.member h2 {
-		margin: 0 0 4px;
-		font-size: 20px;
-		font-weight: 800;
-	}
-	.member p {
-		margin: 0;
-		color: var(--muted);
-	}
-
 	/* ── Narrower screens ─────────────────────────────────── */
 	@media (max-width: 960px) {
 		.hero {
@@ -398,10 +360,6 @@
 		}
 		.lead {
 			font-size: 16px;
-		}
-		.member {
-			flex-direction: column;
-			text-align: center;
 		}
 	}
 </style>

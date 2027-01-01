@@ -1,7 +1,4 @@
 <script lang="ts">
-	/* Site footer: the policy pages (privacy, terms, refunds, contact), and
-	   "Report a problem", which opens the contact form about the page you are on. */
-	import { page } from '$app/state';
 	import { m } from '#lib/i18n/messages.ts';
 	import { routes } from '#lib/routes.ts';
 	import { business, isPlaceholder } from '#lib/site.ts';
@@ -12,8 +9,6 @@
 		<a href={routes.privacy()}>{m.privacy()}</a>
 		<a href={routes.terms()}>{m.terms()}</a>
 		<a href={routes.refunds()}>{m.refunds()}</a>
-		<a href={routes.contact()}>{m.contact()}</a>
-		<a href={routes.report(page.url.pathname)}>{m.report_problem()}</a>
 	</nav>
 	<p>© {new Date().getFullYear()} {isPlaceholder(business.name) ? m.brand() : business.name}</p>
 </footer>

@@ -34,14 +34,10 @@ export const routes = {
 		c.category === IDEAS
 			? withStep(`/${site}/ideas/${c.lesson.id}`, step)
 			: withStep(`/${site}/cases/${c.lesson.id}`, step),
-	/** Voluntary support (everything is free). */
-	support: () => to('/support'),
 	/** Appearance, lessons, language and account settings. */
 	settings: () => to('/settings'),
 	privacy: () => to('/privacy'),
 	terms: () => to('/terms'),
 	refunds: () => to('/refunds'),
-	contact: () => to('/contact'),
-	/** The contact form, about a page (it fills in which page the report is about). */
-	report: (from: string) => to(`/contact?from=${encodeURIComponent(from)}`)
+	contact: () => to('/contact')
 };

@@ -6,12 +6,9 @@
 	 */
 	import { onMount } from 'svelte';
 	import { m } from '#lib/i18n/messages.ts';
-	import { routes } from '#lib/routes.ts';
 	import { theme, MODES, PALETTES, type Mode, type Palette } from '#lib/state/theme.svelte.ts';
 	import { swatches } from '#lib/state/palette-swatches.ts';
 	import { autoplay, type Speed } from '#lib/state/autoplay.svelte.ts';
-	import { session } from '#lib/account/session.svelte.ts';
-	import { openSignIn } from '#lib/account/signin.svelte.ts';
 	import LocalePicker from '#lib/layout/LocalePicker.svelte';
 
 	onMount(() => theme.init());
@@ -37,20 +34,6 @@
 		{ id: 'slow', short: '2×', name: m.speed_slow }
 	];
 
-	async function download() {
-		const data = await session.exportData();
-		const url = URL.createObjectURL(
-			new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-		);
-		const a = Object.assign(document.createElement('a'), { href: url, download: 'my-data.json' });
-		a.click();
-		URL.revokeObjectURL(url);
-	}
-
-	async function remove() {
-		if (!confirm(m.delete_confirm())) return;
-		await session.deleteAccount();
-	}
 </script>
 
 <svelte:head>
@@ -161,30 +144,6 @@
 		</div>
 	</section>
 
-	<section class="card">
-		<h2>{m.account()}</h2>
-		{#if !session.available}
-			<p class="muted">{m.settings_no_account()}</p>
-		{:else if !session.user}
-			<div class="row">
-				<div class="label"><span>{m.signin_lead()}</span></div>
-				<button class="btn btn--primary" onclick={openSignIn}>{m.sign_in()}</button>
-			</div>
-		{:else}
-			<div class="row">
-				<div class="label">
-					<span>{session.user.email}</span>
-					<small>{m.settings_synced()}</small>
-				</div>
-				<a class="btn" href={routes.support()}><span aria-hidden="true">☕</span> {m.support()}</a>
-			</div>
-			<div class="actions">
-				<button class="btn" onclick={download}>{m.export_data()}</button>
-				<button class="btn" onclick={() => session.signOut()}>{m.sign_out()}</button>
-				<button class="btn danger" onclick={remove}>{m.delete_account()}</button>
-			</div>
-		{/if}
-	</section>
 </div>
 
 <style>
@@ -361,13 +320,5 @@
 	.segmented button:focus-visible {
 		outline: 2px solid var(--brand);
 		outline-offset: 2px;
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 10px;
-	}
-	.danger {
-		color: var(--tone-error);
 	}
 </style>
